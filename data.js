@@ -51,16 +51,18 @@ const PORTFOLIO_DATA = {
       title: "Diagnóstico Automatizado de Notebooks Corporativos",
       category: "Infra & Automação",
       categories: ["IA & Agentes", "Infra & Automação"],
-      status: "Em desenvolvimento",
-      summary: "Agente de IA para geração de laudos técnicos de substituição baseado em métricas do Microsoft Intune e Endpoint Analytics.",
-      problem: "A avaliação manual de chamados de troca de notebooks consome tempo de Field Services e gera critérios inconsistentes. Este projeto automatiza a leitura de telemetria de saúde do dispositivo para embasar decisões técnicas.",
+      status: "Concluído (v0.8.0)",
+      summary: "Sistema em 4 camadas para laudos técnicos de substituição e upgrade de notebooks corporativos, combinando motor determinístico (Python/Pydantic) com Google ADK + Gemini, guardrails de PII, FastAPI e Streamlit.",
+      problem: "A avaliação manual de chamados de troca de notebooks consome tempo de Field Services e gera critérios inconsistentes. Este sistema automatiza a análise de inventário (modelo Intune) e gera laudos auditáveis em MD, HTML e PDF, mantendo a decisão final 100% no motor determinístico.",
+      architectureTitle: "Arquitetura em 4 Camadas",
       architecture: [
-        "Coleta e normalização de métricas de saúde (bateria, tempo de boot, falhas de disco e pontuação do Endpoint Analytics via Intune).",
-        "Camada de análise com regras determinísticas combinadas a um Agente de IA para interpretação contextual do histórico do equipamento.",
-        "Geração estruturada de laudo técnico padronizado recomendando manutenção corretiva, upgrade ou substituição do ativo."
+        "Ingestão & Validação: contratos Pydantic para ativo, perfil de uso, política configurável, adapter de inventário Intune (Protocol + Mock), API FastAPI (13 rotas) e interface Streamlit.",
+        "Motor Determinístico: fonte única da verdade em Python que avalia requisitos mínimos por perfil (administrativo, analista de dados, desenvolvedor), expansibilidade de RAM, bateria e ciclo de vida.",
+        "Camada Cognitiva: mascaramento de PII/segredos antes do prompt, agente Google ADK + Gemini com tool de catálogo, guardrail semântico, memória episódica HITL e fallback automático.",
+        "Persistência & Saídas: storage atômico, exportação de laudos em Markdown, HTML e PDF, adapter de Service Desk com hash SHA-256 e suíte de testes com pytest + Docker."
       ],
-      tags: ["Python", "Agentes de IA", "Microsoft Intune", "Endpoint Analytics", "Automação"],
-      githubUrl: "https://github.com/vitorlage/projetos-portifolio-e-aprendizagem"
+      tags: ["Python", "Google ADK", "Gemini", "Pydantic", "FastAPI", "Streamlit", "Docker", "Guardrails PII"],
+      githubUrl: "https://github.com/vitor-lage/laudos-notebooks-ia"
     },
     {
       id: "service-desk-n1-multiagente",
