@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitor Lage | Engenharia de Sistemas, IA & Infraestrutura</title>
+  <meta name="description" content="Portfólio de Vitor Hugo de Oliveira Lage — Infraestrutura de TI, Engenharia de Sistemas (UFMG), Engenharia de IA, Agentes e Automação." />
+
+  <!-- Evita flash de tema claro ao carregar a página -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Fontes (Inter + JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            accent: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Estilos complementares -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased selection:bg-sky-500/20 selection:text-sky-500 transition-colors duration-300">
+
+  <!-- Background sutil com grade técnica -->
+  <div class="fixed inset-0 -z-10 bg-grid-pattern pointer-events-none opacity-40 dark:opacity-25"></div>
+
+  <!-- HEADER / NAVEGAÇÃO -->
+  <header class="sticky top-0 z-40 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/80 dark:bg-zinc-950/80 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#inicio" class="font-mono text-sm font-medium tracking-tight text-zinc-900 dark:text-zinc-100 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
+        vitor<span class="text-sky-500">.lage</span>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+        <a href="#sobre" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Sobre</a>
+        <a href="#projetos" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Projetos</a>
+        <a href="#certificados" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Certificados</a>
+        <a href="#contato" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Contato</a>
+      </nav>
+
+      <!-- Ações (Tema + Menu Mobile) -->
+      <div class="flex items-center gap-2">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Alternar tema claro/escuro"
+          class="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700 hover:text-sky-600 dark:hover:text-sky-400 transition-all"
+        >
+          <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Abrir menu de navegação"
+          aria-expanded="false"
+          class="md:hidden p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300"
+        >
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 px-5 py-4">
+      <nav class="flex flex-col gap-3 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+        <a href="#sobre" class="mobile-nav-link py-1.5 hover:text-zinc-900 dark:hover:text-zinc-100">Sobre</a>
+        <a href="#projetos" class="mobile-nav-link py-1.5 hover:text-zinc-900 dark:hover:text-zinc-100">Projetos</a>
+        <a href="#certificados" class="mobile-nav-link py-1.5 hover:text-zinc-900 dark:hover:text-zinc-100">Certificados</a>
+        <a href="#contato" class="mobile-nav-link py-1.5 hover:text-zinc-900 dark:hover:text-zinc-100">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-5 sm:px-6">
+
+    <!-- 1. HERO SECTION -->
+    <section id="inicio" class="pt-20 pb-20 sm:pt-28 sm:pb-24 fade-in">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300 text-xs font-mono mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span id="hero-badge">Engenharia de IA • Automação • Infraestrutura</span>
+      </div>
+
+      <h1 id="hero-name" class="text-4xl sm:text-6xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-[1.1]">
+        Vitor Lage
+      </h1>
+      <p id="hero-fullname" class="mt-2 text-sm font-mono text-zinc-500 dark:text-zinc-400">
+        Vitor Hugo de Oliveira Lage
+      </p>
+
+      <p id="hero-headline" class="mt-6 max-w-2xl text-lg sm:text-xl text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        Infraestrutura de TI &amp; Engenharia de Sistemas | Focado em Engenharia de IA e Automação.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-3">
+        <a
+          href="#projetos"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 font-medium text-sm hover:bg-zinc-800 dark:hover:bg-white transition-all shadow-sm"
+        >
+          Ver Projetos
+          <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+        </a>
+
+        <a
+          id="hero-github-link"
+          href="https://github.com/vitorlage"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 font-medium text-sm hover:border-zinc-400 dark:hover:border-zinc-700 transition-all"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          GitHub
+        </a>
+
+        <a
+          id="hero-linkedin-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 font-medium text-sm hover:border-zinc-400 dark:hover:border-zinc-700 transition-all"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. SOBRE MIM & STACK -->
+    <section id="sobre" class="py-16 sm:py-20 border-t border-zinc-200/80 dark:border-zinc-800/80">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400">01 / Sobre</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Trajetória &amp; Stack</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Texto Bio -->
+        <div id="about-bio" class="lg:col-span-5 space-y-4 text-zinc-600 dark:text-zinc-300 leading-relaxed text-[15px]">
+          <!-- Renderizado via app.js -->
+        </div>
+
+        <!-- Stack Principal -->
+        <div id="stack-container" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Renderizado via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROJETOS -->
+    <section id="projetos" class="py-16 sm:py-20 border-t border-zinc-200/80 dark:border-zinc-800/80">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400">02 / Portfólio</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight">Projetos em Destaque</h2>
+        </div>
+
+        <!-- Filtros de Categoria -->
+        <div id="project-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar projetos por categoria">
+          <!-- Renderizado via app.js -->
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Renderizado via app.js -->
+      </div>
+    </section>
+
+    <!-- 4. CERTIFICADOS & FORMAÇÃO -->
+    <section id="certificados" class="py-16 sm:py-20 border-t border-zinc-200/80 dark:border-zinc-800/80">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400">03 / Credenciais</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight">Formação &amp; Certificados</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Formação Acadêmica (Timeline) -->
+        <div class="lg:col-span-5">
+          <h3 class="text-sm font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-5 flex items-center gap-2">
+            <i data-lucide="graduation-cap" class="w-4 h-4 text-sky-500"></i>
+            Formação Acadêmica
+          </h3>
+          <div id="education-list" class="relative border-l border-zinc-200 dark:border-zinc-800 pl-6 space-y-8">
+            <!-- Renderizado via app.js -->
+          </div>
+        </div>
+
+        <!-- Certificados & Cursos (Grade) -->
+        <div class="lg:col-span-7">
+          <h3 class="text-sm font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-5 flex items-center gap-2">
+            <i data-lucide="award" class="w-4 h-4 text-sky-500"></i>
+            Certificados &amp; Cursos
+          </h3>
+          <div id="certificates-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Renderizado via app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTATO -->
+    <section id="contato" class="py-16 sm:py-20 border-t border-zinc-200/80 dark:border-zinc-800/80">
+      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div class="max-w-xl">
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400">04 / Contato</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight">Vamos conversar?</h2>
+          <p class="mt-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Aberto a conexões, troca de ideias sobre Engenharia de IA, automação de infraestrutura corporativa e oportunidades em tecnologia.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row md:flex-col gap-3 min-w-[230px]">
+          <button
+            id="copy-email-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 font-medium text-sm hover:bg-zinc-800 dark:hover:bg-white transition-all cursor-pointer"
+          >
+            <i id="copy-icon" data-lucide="copy" class="w-4 h-4"></i>
+            <span id="copy-email-text">Copiar e-mail</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <a
+              id="contact-linkedin"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 text-sm font-medium hover:border-sky-500 dark:hover:border-sky-400 transition-colors"
+            >
+              LinkedIn
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+            <a
+              id="contact-github"
+              href="https://github.com/vitorlage"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 text-sm font-medium hover:border-sky-500 dark:hover:border-sky-400 transition-colors"
+            >
+              GitHub
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+          <p id="contact-email-display" class="text-center font-mono text-xs text-zinc-500 dark:text-zinc-400 pt-1"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="border-t border-zinc-200/80 dark:border-zinc-800/80 py-8 mt-6">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400 font-mono">
+      <p>&copy; <span id="current-year"></span> Vitor Lage. Feito com HTML, Tailwind CSS &amp; Vanilla JS.</p>
+      <p>Belo Horizonte, MG</p>
+    </div>
+  </footer>
+
+  <!-- MODAL DE DETALHES / ARQUITETURA DO PROJETO -->
+  <div
+    id="project-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-zinc-950/70 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 shadow-2xl modal-enter">
+      <button
+        id="modal-close-btn"
+        type="button"
+        aria-label="Fechar detalhes do projeto"
+        class="absolute top-5 right-5 p-2 rounded-lg text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="modal-badges" class="flex flex-wrap items-center gap-2 mb-3"></div>
+      <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50 pr-8"></h3>
+      <p id="modal-summary" class="mt-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed"></p>
+
+      <div class="mt-6 space-y-5">
+        <div class="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200 dark:border-zinc-800">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-2">Problema Resolvido</h4>
+          <p id="modal-problem" class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed"></p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200 dark:border-zinc-800">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-2">Arquitetura &amp; Fluxo</h4>
+          <ul id="modal-architecture" class="space-y-2 text-sm text-zinc-600 dark:text-zinc-300 list-disc list-inside"></ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2.5">Stack Utilizada</h4>
+          <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div class="mt-7 pt-5 border-t border-zinc-200 dark:border-zinc-800 flex justify-end gap-3">
+        <a
+          id="modal-github-btn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 text-sm font-medium hover:bg-zinc-800 dark:hover:bg-white transition-colors"
+        >
+          Ver código no GitHub
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (Caminhos relativos para GitHub Pages e uso local) -->
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
