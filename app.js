@@ -34,7 +34,10 @@ document.addEventListener("DOMContentLoaded", () => {
     modalTitle: document.getElementById("modal-title"),
     modalSummary: document.getElementById("modal-summary"),
     modalProblem: document.getElementById("modal-problem"),
+    modalArchitectureTitle: document.getElementById("modal-architecture-title"),
     modalArchitecture: document.getElementById("modal-architecture"),
+    modalResultsSection: document.getElementById("modal-results-section"),
+    modalResults: document.getElementById("modal-results"),
     modalTags: document.getElementById("modal-tags"),
     modalGithubBtn: document.getElementById("modal-github-btn"),
   };
@@ -173,15 +176,19 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
 
           <div class="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center gap-3">
-            <a
-              href="${project.githubUrl}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
-            >
-              <i data-lucide="github" class="w-3.5 h-3.5"></i>
-              GitHub
-            </a>
+            ${
+              project.githubUrl
+                ? `<a
+                    href="${project.githubUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
+                  >
+                    <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                    GitHub
+                  </a>`
+                : ""
+            }
             <button
               type="button"
               data-project-id="${project.id}"
@@ -212,16 +219,33 @@ document.addEventListener("DOMContentLoaded", () => {
     els.modalTitle.textContent = project.title;
     els.modalSummary.textContent = project.summary;
     els.modalProblem.textContent = project.problem;
+    els.modalArchitectureTitle.textContent = project.architectureTitle || "Arquitetura & Fluxo";
     els.modalArchitecture.innerHTML = project.architecture
       .map((step) => `<li>${step}</li>`)
       .join("");
+    if (Array.isArray(project.results) && project.results.length > 0) {
+      els.modalResults.innerHTML = project.results
+        .map((item) => `<li>${item}</li>`)
+        .join("");
+      els.modalResultsSection.classList.remove("hidden");
+    } else {
+      els.modalResults.innerHTML = "";
+      els.modalResultsSection.classList.add("hidden");
+    }
     els.modalTags.innerHTML = project.tags
       .map(
         (tag) =>
           `<span class="px-2.5 py-1 rounded-md text-xs font-mono bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">${tag}</span>`
       )
       .join("");
-    els.modalGithubBtn.href = project.githubUrl;
+    if (project.githubUrl) {
+      els.modalGithubBtn.href = project.githubUrl;
+      els.modalGithubBtn.classList.remove("hidden");
+      els.modalGithubBtn.classList.add("inline-flex");
+    } else {
+      els.modalGithubBtn.classList.add("hidden");
+      els.modalGithubBtn.classList.remove("inline-flex");
+    }
 
     els.modal.classList.remove("hidden");
     els.modal.classList.add("flex");
@@ -267,6 +291,11 @@ document.addEventListener("DOMContentLoaded", () => {
             <span class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">${cert.date}</span>
             <h4 class="mt-1 font-semibold text-sm text-zinc-900 dark:text-zinc-100">${cert.name}</h4>
             <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">${cert.institution}</p>
+            ${
+              cert.credentialCode
+                ? `<p class="mt-2 text-[10px] font-mono text-zinc-400 dark:text-zinc-500 break-all">ID: ${cert.credentialCode}</p>`
+                : ""
+            }
           </div>
           ${
             cert.credentialUrl
